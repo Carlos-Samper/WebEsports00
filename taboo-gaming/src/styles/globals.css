@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #050505;
+  --color-deep-black: #020202;
+  --color-soft-black: #0a0a0a;
+  --color-dark-grey: #111111;
+  --color-tech-grey: #1a1a1a;
+  --color-toxic: #39ff14;
+  --color-glitch: #9d00ff;
+  --color-muted: #8a8f98;
+  --color-primary: #e6fdeb;
+  --color-danger: #ff004c;
+  
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Rajdhani', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --animate-slow-pulse: slow-pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glitch-jerk: glitch-jerk 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+  --animate-scanline: scanline 8s linear infinite;
+
+  @keyframes slow-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+  @keyframes glitch-jerk {
+    0% { transform: translate(0) }
+    20% { transform: translate(-2px, 1px) }
+    40% { transform: translate(-1px, -1px) }
+    60% { transform: translate(2px, 1px) }
+    80% { transform: translate(1px, -1px) }
+    100% { transform: translate(0) }
+  }
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+}
+
+html, body, #root {
+  min-height: 100vh;
+}
+
+html {
+  background-color: var(--color-obsidian);
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+}
+
+::selection {
+  background: rgba(57, 255, 20, 0.3); /* toxic green with opacity */
+  color: var(--color-obsidian);
+}
+
+/* Custom Utilities */
+@utility neon-glow {
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+}
+@utility neon-glow-hover {
+  &:hover {
+    box-shadow: 0 0 25px rgba(57, 255, 20, 0.6);
+  }
+}
+@utility glitch-glow {
+  box-shadow: 0 0 15px rgba(157, 0, 255, 0.4);
+}
+@utility glitch-text-shadow {
+  text-shadow: 1px 0px 0px var(--color-glitch), -1px 0px 0px var(--color-toxic);
+}
+@utility terminal-panel {
+  background-color: var(--color-soft-black);
+  border: 1px solid var(--color-tech-grey);
+}
